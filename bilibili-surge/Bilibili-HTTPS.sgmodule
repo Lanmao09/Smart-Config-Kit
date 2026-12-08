@@ -1,0 +1,9 @@
+#!name=B站线程撕裂者 · HTTP + HTTPS
+#!desc=官方 B 站 App 点播 Range 并发试用版。使用前请在 Surge 配置并信任 HTTPS 解密证书。
+#!version=0.1.0
+
+[Script]
+Bilibili Range = type=http-request, pattern=^https?://(?:upos-[a-z0-9-]+\.bilivideo\.(?:com|cn|net)|upos-hz-mirrorakam\.akamaized\.net)(?::(?:80|443))?/upgcxcode/[^?#]+\.m4s(?:[?]|$), script-path=https://raw.githubusercontent.com/Lanmao09/Smart-Config-Kit/bilibili-surge/bilibili-surge/bilibili-range.js, binary-body-mode=true, timeout=4, argument="cdn=origin"
+
+[MITM]
+hostname = %APPEND% upos-*.bilivideo.com, upos-*.bilivideo.cn, upos-*.bilivideo.net, upos-hz-mirrorakam.akamaized.net
